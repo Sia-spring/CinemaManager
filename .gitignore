@@ -480,3 +480,5 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+# Локальные данные приложения (чтобы тестовые данные не попадали в GitHub)
+cinema-data.json
