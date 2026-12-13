@@ -11,7 +11,7 @@ public static class Banner
         Console.Clear();
         
         // Создаем баннер
-        var text = new FigletText(FigletFont.Default, TheaterName).Centered().Color(Color.Gold1);
+        var text = new FigletText(FigletFont.Default, TheaterName).Centered().Color(Color.Gold1)
             .Centered()
             .Color(Color.Gold1);
 
