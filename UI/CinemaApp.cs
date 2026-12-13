@@ -17,14 +17,23 @@ public class CinemaApp
         _movies = movies; _halls = halls; _sessions = sessions; _tickets = tickets;
     }
 
-    public void Run()
+     public void Run()
     {
         Banner.Show();
+        
         while (true)
         {
             try
             {
-                var choice = InputHelper.Select("Выберите раздел:", new[] { "🎬 Фильмы", "📅 Сеансы", "🎫 Билеты", "🚪 Выход" });
+                // стиль оформления
+                AnsiConsole.WriteLine();
+                var choice = AnsiConsole.Prompt(
+                    new SelectionPrompt<string>()
+                        .Title("[bold gold1]👉 Выберите раздел:[/]")
+                        .PageSize(10)
+                        .AddChoices(new[] { "🎬 Фильмы", "📅 Сеансы", "🎫 Билеты", "🚪 Выход" })
+                        .HighlightStyle(new Style(foreground: Color.Black, background: Color.Orange1)) //фон ярче
+                );
 
                 switch (choice)
                 {
@@ -34,10 +43,6 @@ public class CinemaApp
                     case "🚪 Выход": Banner.ShowGoodbye(); return;
                 }
             }
-            catch (DomainException ex) { Notifications.Error(ex.Message); Notifications.Pause(); }
-            catch (Exception ex) { Notifications.Error("Ошибка: " + ex.Message); Notifications.Pause(); }
-        }
-    }
 
     private void MoviesMenu()
     {

@@ -6,11 +6,28 @@ public static class Banner
 {
     public const string TheaterName = "CINEMA STAR";
 
-    public static void Show()
+     public static void Show()
     {
         Console.Clear();
-        AnsiConsole.Write(new FigletText(TheaterName).Centered().Color(Color.Gold1));
-        AnsiConsole.Write(new Rule("[italic gold1]🎬  Добро пожаловать в наш кинотеатр!  🎬[/]").RuleStyle("gold1").Centered());
+        
+        // Создаем баннер
+        var text = new FigletText(FigletFont.Default, TheaterName).Centered().Color(Color.Gold1);
+            .Centered()
+            .Color(Color.Gold1);
+
+        // Оборачиваем его в красивую двойную рамку
+        var panel = new Panel(text)
+            .Border(BoxBorder.Double)
+            .BorderColor(Color.Gold1)
+            .Padding(1, 0, 1, 0); // Отступы внутри рамки
+
+        AnsiConsole.Write(panel);
+
+        AnsiConsole.Write(
+            new Rule("[italic gold1]🎬  Добро пожаловать в наш кинотеатр!  🎬[/]")
+                .RuleStyle("gold1")
+                .Centered());
+
         AnsiConsole.WriteLine();
     }
 
